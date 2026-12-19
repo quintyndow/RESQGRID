@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESQGRID - Incident Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    #map { height: 100vh; width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map("map").setView([31.1048, 77.1734], 13);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap contributors",
+}).addTo(map);
+
+    const incidents = [
+      { id: 1, title: "Road Flooding near Station", type: "flood", priority: "high", status: "reported", lat: 31.1048, lng: 77.1734 },
+      { id: 2, title: "Landslide Blocking Highway", type: "landslide", priority: "critical", status: "assigned", lat: 31.1120, lng: 77.1850 },
+      { id: 3, title: "Small Electrical Fire", type: "fire", priority: "medium", status: "verified", lat: 31.0980, lng: 77.1620 },
+    ];
+
+    const priorityColors = {
+      critical: "#d90429",
+      high: "#f77f00",
+      medium: "#fcbf49",
+      low: "#2a9d8f",
+    };
+
+    incidents.forEach((inc) => {
+      const color = priorityColors[inc.priority] || "#3388ff";
+      L.circleMarker([inc.lat, inc.lng], {
+        radius: 10,
+        fillColor: color,
+        color: "#ffffff",
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.9,
+      })
+        .addTo(map)
+        .bindPopup(`<b>${inc.title}</b><br/>Type: ${inc.type}<br/>Priority: <b>${inc.priority.toUpperCase()}</b><br/>Status: ${inc.status}`);
+    });
+  </script>
+</body>
+</html>
