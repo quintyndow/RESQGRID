@@ -46,9 +46,281 @@ This category is used for reports that do not clearly match any of the defined e
 
 
 ## 3. Information Required from Citizen Reports
+
+The AI Engine of RESQGRID requires important information from citizen reports to understand emergency situations, classify incidents, and help emergency responders make informed decisions.
+
+The following information fields will be considered:
+
+### 3.1 Emergency Description
+The original text message submitted by the citizen describing the incident. It helps the AI understand what has happened.
+
+### 3.2 Emergency Category
+The category predicted by the AI, such as Medical Emergency, Fire Emergency, Road Accident, or Natural Disaster.
+
+### 3.3 Location
+The geographical location where the incident occurred. It can be provided through manual address entry or GPS coordinates.
+
+### 3.4 Date and Time
+The date and time when the incident occurred or was reported. This helps responders understand the timeline of the emergency.
+
+### 3.5 Number of People Affected
+The reported number of people involved or affected by the incident. This information helps estimate the scale of the emergency.
+
+### 3.6 Injury Details
+Information about reported injuries, unconscious individuals, or other medical conditions. This helps assess the possible severity of the situation.
+
+### 3.7 Immediate Danger
+Information about ongoing threats, such as spreading fire, gas leakage, flooding, or people trapped in dangerous locations.
+
+### 3.8 Additional Details
+Other relevant information provided by the citizen, such as damaged buildings, blocked roads, nearby hazards, or special rescue requirements.
+
+### 3.9 Reporter Contact Information
+Contact details provided during report submission so that emergency responders can request additional information or verify the incident.
+
+### 3.10 Priority Level
+The urgency level assigned by the AI based on the reported severity, immediate danger, injuries, and number of people affected.
+
 ## 4. Emergency Classification Logic
+
+The RESQGRID AI Engine will use Natural Language Processing (NLP) and text classification techniques to identify the type of emergency described in citizen reports.
+
+The classification process will consist of the following stages:
+
+### 4.1 Citizen Report Input
+The process begins when a citizen submits a text-based emergency report through the RESQGRID application. The report may contain information about the incident, location, injuries, and immediate danger.
+
+### 4.2 Text Preprocessing
+The submitted text will be prepared for analysis through preprocessing techniques such as removing unnecessary spaces, handling spelling variations, and normalizing text. The original report will be preserved to avoid losing important information.
+
+### 4.3 NLP Analysis
+The AI will analyze the words, context, and meaning of the report to understand the situation. It will identify relevant emergency-related expressions and distinguish between different types of incidents.
+
+### 4.4 Emergency Category Prediction
+Based on the text analysis, the classification model will predict the most suitable emergency category from the predefined categories supported by RESQGRID.
+
+The system should consider the complete meaning of the report rather than relying only on individual keywords.
+
+### 4.5 Classification Output
+After processing the report, the AI will generate a structured output containing the predicted emergency category, available incident details, and a confidence score if supported by the selected model.
+
+### 4.6 Single-label and Multi-label Classification
+RESQGRID may use a primary emergency category along with optional secondary categories to represent incidents involving multiple emergency situations.
+
+For example, a building collapse caused by an earthquake may be classified primarily as a Natural Disaster, with Rescue Emergency as a secondary category.
+
+### 4.7 Uncertain Classification
+If the report does not contain enough information or the model has low confidence in its prediction, the system should mark the classification as uncertain and request additional information or human verification instead of making an unreliable prediction.
+
 ## 5. Priority Classification
+
+RESQGRID's AI Engine will assign a priority level to each emergency report based on the severity of the incident, immediate danger, reported injuries, and the number of people affected.
+
+The system will use four priority levels: Critical, High, Medium, and Low.
+
+### 5.1 Critical Priority (P1)
+
+Critical priority is assigned to emergencies involving an immediate threat to human life or situations requiring an urgent emergency response.
+
+Examples:
+- People trapped inside a burning building.
+- A person unconscious after a serious accident.
+- Building collapse with people trapped inside.
+- Severe medical emergencies involving an immediate threat to life.
+
+### 5.2 High Priority (P2)
+
+High priority is assigned to serious emergencies that require urgent attention but do not have a confirmed immediate life-threatening condition.
+
+Examples:
+- Road accidents involving serious reported injuries.
+- Fire spreading in an unoccupied building.
+- Landslides threatening nearby residential areas.
+- Serious infrastructure failures creating significant public safety risks.
+
+### 5.3 Medium Priority (P3)
+
+Medium priority is assigned to incidents that require assistance or attention but have no identified immediate threat to human life.
+
+Examples:
+- Minor road accidents without reported serious injuries.
+- Waterlogging affecting traffic movement.
+- Fallen trees blocking roads without reported injuries.
+- Localized infrastructure damage without immediate danger.
+
+### 5.4 Low Priority (P4)
+
+Low priority is assigned to non-urgent incidents that require attention but do not currently present an immediate safety threat.
+
+Examples:
+- Minor road damage.
+- Potholes on roads.
+- Small obstructions in public areas.
+- Non-urgent infrastructure complaints.
+
+### 5.5 Factors Affecting Priority Assignment
+
+The AI Engine will consider the following factors while assigning priority:
+
+- Severity of reported injuries.
+- Presence of immediate danger to human life.
+- Number of people affected.
+- Whether the emergency is ongoing or worsening.
+- Presence of trapped or stranded individuals.
+- Vulnerability of affected individuals, including children and elderly people.
+
+### 5.6 Priority Assignment Rules
+
+1. Emergency priority should be determined by the severity of the situation rather than the emergency category alone.
+2. Reports indicating an immediate threat to human life should be flagged for urgent human verification.
+3. Missing information should not automatically result in a Low priority classification.
+4. Multiple affected individuals or worsening conditions may increase the priority level.
+5. Priority levels should be updated when new information becomes available.
+6. Uncertain or conflicting reports should be flagged for human review instead of receiving an unreliable priority assignment.
+
 ## 6. Sample Emergency Reports
+
+This section contains 10 sample citizen emergency reports to demonstrate how the RESQGRID AI Engine will classify incidents and assign priority levels based on the reported information.
+
+### Report 1: Medical Emergency
+
+**Original Citizen Message:**
+
+"My father suddenly collapsed at home and is not responding. He is not breathing normally."
+
+**Predicted Emergency Category:** Medical Emergency
+
+**Priority Level:** Critical (P1)
+
+**Reason for Classification:**
+
+The report describes a person who has collapsed and is experiencing abnormal breathing. These symptoms may indicate a life-threatening medical emergency requiring immediate medical attention.
+
+### Report 2: Fire Emergency
+
+**Original Citizen Message:**
+
+"There is a fire in an empty warehouse near the market. The flames are spreading towards nearby buildings."
+
+**Predicted Emergency Category:** Fire Emergency
+
+**Priority Level:** High (P2)
+
+**Reason for Classification:**
+
+The report describes an ongoing fire that is spreading towards nearby buildings. Although no people are reported to be trapped, the spreading fire creates a serious safety risk.
+
+### Report 3: Road Accident
+
+**Original Citizen Message:**
+
+"A car collided with a motorcycle near the bus stand. The motorcycle rider has a serious leg injury."
+
+**Predicted Emergency Category:** Road Accident
+
+**Priority Level:** High (P2)
+
+**Reason for Classification:**
+
+The report describes a vehicle collision involving a seriously injured person. The situation requires urgent medical and emergency assistance.
+
+### Report 4: Road Accident
+
+**Original Citizen Message:**
+
+"Two cars have slightly collided near the shopping complex. No injuries have been reported, but traffic is blocked."
+
+**Predicted Emergency Category:** Road Accident
+
+**Priority Level:** Medium (P3)
+
+**Reason for Classification:**
+
+The report describes a minor road accident without reported injuries. However, the blocked road requires attention to restore traffic movement and prevent further problems.
+
+### Report 5: Crime / Security
+
+**Original Citizen Message:**
+
+"Someone is physically attacking another person outside the shopping centre. People nearby are asking for help."
+
+**Predicted Emergency Category:** Crime / Security
+
+**Priority Level:** High (P2)
+
+**Reason for Classification:**
+
+The report describes an ongoing physical assault that may put someone's safety at risk. Urgent police assistance and verification are required.
+
+### Report 6: Natural Disaster
+
+**Original Citizen Message:**
+
+"Heavy rainfall has caused flooding in our locality. Water is entering several houses and families are affected."
+
+**Predicted Emergency Category:** Natural Disaster
+
+**Priority Level:** High (P2)
+
+**Reason for Classification:**
+
+The report describes flooding affecting multiple houses and families. The situation may worsen and requires urgent disaster response and assessment.
+
+### Report 7: Rescue Emergency
+
+**Original Citizen Message:**
+
+"A child is trapped inside a lift in our apartment building. The lift doors are not opening."
+
+**Predicted Emergency Category:** Rescue Emergency
+
+**Priority Level:** High (P2)
+
+**Reason for Classification:**
+
+The report describes a child trapped inside a lift and unable to exit independently. Rescue assistance is required, and the child's condition should be checked.
+
+### Report 8: Infrastructure Emergency
+
+**Original Citizen Message:**
+
+"An electric wire has fallen onto a wet road near the school. People are still walking nearby."
+
+**Predicted Emergency Category:** Infrastructure Emergency
+
+**Priority Level:** High (P2)
+
+**Reason for Classification:**
+
+The report describes a fallen electrical wire in a public area where people may come into contact with it. This creates a serious risk of electric shock and requires urgent attention.
+
+### Report 9: Medical Emergency
+
+**Original Citizen Message:**
+
+"A person near the railway station is experiencing severe chest pain and difficulty breathing."
+
+**Predicted Emergency Category:** Medical Emergency
+
+**Priority Level:** Critical (P1)
+
+**Reason for Classification:**
+
+The report describes severe chest pain and breathing difficulty, which may indicate a life-threatening medical condition. Immediate medical assessment is required.
+
+### Report 10: Other / Unknown
+
+**Original Citizen Message:**
+
+"There is a loud explosion-like sound near the industrial area, and I can see smoke. I don't know what happened."
+
+**Predicted Emergency Category:** Other / Unknown (Pending Verification)
+
+**Priority Level:** High (P2), provisional
+
+**Reason for Classification:**
+
+The report does not provide enough information to identify the exact type of incident. However, the reported loud sound and visible smoke may indicate a dangerous situation. The incident should be flagged for urgent human verification rather than assigning an unsupported emergency category.
 ## 7. NLP-based Text Classification
 ## 8. Semantic Similarity for Duplicate Detection
 ## 9. LLM-based Incident Summarization
