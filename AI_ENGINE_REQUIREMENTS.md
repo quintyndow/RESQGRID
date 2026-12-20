@@ -395,6 +395,76 @@ The system should also identify uncertain predictions and send them for human ve
 
 ## 8. Semantic Similarity for Duplicate Detection
 
+### 8.1 Introduction
+
+Semantic similarity is an NLP technique used to identify how closely two text reports are related in meaning. In RESQGRID, it can help detect duplicate emergency reports submitted by different citizens.
+
+For example, one citizen may report "A car accident happened near City Hospital", while another may report "A vehicle crashed close to the hospital". Although the wording is different, both reports may describe the same incident.
+
+### 8.2 Sentence Embeddings
+
+Sentence embeddings are numerical representations of sentences that capture their semantic meaning. They allow the system to compare reports based on meaning rather than only matching exact words.
+
+RESQGRID can explore sentence embedding models such as Sentence-BERT (SBERT) to convert citizen reports into numerical vectors.
+
+### 8.3 Cosine Similarity
+
+Cosine similarity is a mathematical method used to measure the similarity between two vectors. It can be applied to sentence embeddings to identify reports with similar meanings.
+
+A higher cosine similarity score indicates that two text representations are more similar. However, a high score does not guarantee that both reports describe the same real-world incident.
+
+### 8.4 Duplicate Detection Process
+
+The proposed duplicate detection process includes:
+
+1. Receive a new citizen emergency report.
+2. Generate a sentence embedding from the report.
+3. Compare the embedding with existing emergency reports.
+4. Calculate semantic similarity using cosine similarity.
+5. Compare additional information such as location, time and emergency category.
+6. Flag reports that may describe the same incident.
+7. Send possible duplicates for verification before merging them.
+
+### 8.5 Additional Factors for Duplicate Detection
+
+RESQGRID should consider multiple factors before identifying duplicate reports:
+
+- **Text similarity:** Similarity between the meanings of the reports.
+- **Location:** Whether the reports refer to the same or nearby location.
+- **Time:** Whether the reports were submitted within a relevant time period.
+- **Emergency category:** Whether the reports describe similar emergency types.
+
+Using these factors together can improve duplicate detection accuracy.
+
+### 8.6 Recommended Technologies
+
+The following technologies can be explored for implementation:
+
+- **Sentence Transformers:** To generate sentence embeddings.
+- **Sentence-BERT (SBERT):** To understand the semantic meaning of reports.
+- **Cosine Similarity:** To compare sentence embeddings.
+- **Vector Database:** To store embeddings and retrieve similar reports efficiently.
+
+### 8.7 Advantages and Limitations
+
+**Advantages:**
+- Helps identify repeated emergency reports.
+- Reduces unnecessary duplicate incident records.
+- Improves organization of emergency information.
+- Helps responders understand reports related to the same incident.
+
+**Limitations:**
+- Similar reports may describe different incidents.
+- Incorrect location or time information can affect detection.
+- A similarity score alone cannot confirm that reports are duplicates.
+- The system may miss duplicate reports written in very different ways.
+
+### 8.8 Safety and Verification
+
+The similarity threshold should be evaluated using representative data instead of assuming a universal value. RESQGRID should flag possible duplicates for verification and should not automatically merge reports based only on semantic similarity.
+
+The final decision to merge incident records should follow the system's verification process.
+
 ## 9. LLM-based Incident Summarization
 ## 10. Recommended AI Architecture
 ## 11. Limitations, Safety and Human Verification
