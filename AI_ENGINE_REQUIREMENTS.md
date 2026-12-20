@@ -118,6 +118,9 @@ RESQGRID's AI Engine will assign a priority level to each emergency report based
 
 The system will use four priority levels: Critical, High, Medium, and Low.
 
+<img width="855" height="576" alt="image" src="https://github.com/user-attachments/assets/4cbda324-c292-4a67-b151-09f8f4c85251" />
+
+
 ### 5.1 Critical Priority (P1)
 
 Critical priority is assigned to emergencies involving an immediate threat to human life or situations requiring an urgent emergency response.
