@@ -321,8 +321,77 @@ The report describes severe chest pain and breathing difficulty, which may indic
 **Reason for Classification:**
 
 The report does not provide enough information to identify the exact type of incident. However, the reported loud sound and visible smoke may indicate a dangerous situation. The incident should be flagged for urgent human verification rather than assigning an unsupported emergency category.
+
+
 ## 7. NLP-based Text Classification
+
+<img width="1242" height="775" alt="image" src="https://github.com/user-attachments/assets/98678242-c057-43f0-b5cb-6d6a0c16a624" />
+
+
+### 7.1 Introduction to NLP
+
+Natural Language Processing (NLP) is a branch of Artificial Intelligence that enables computers to understand, process, and analyze human language.
+
+In RESQGRID, NLP will be used to understand citizen emergency reports and identify the type of incident described in the submitted messages.
+
+### 7.2 Text Classification
+
+Text Classification is an NLP technique used to assign predefined categories to text based on its content and meaning.
+
+In RESQGRID, text classification will help identify emergency categories such as Medical Emergency, Fire Emergency, Road Accident, Crime / Security, Natural Disaster, Rescue Emergency, and Infrastructure Emergency.
+
+### 7.3 Working Process
+
+The NLP-based classification process will involve the following stages:
+
+1. **Text Input:** The system receives an emergency message submitted by a citizen.
+2. **Text Preprocessing:** The message is prepared for analysis through normalization and handling of spelling variations.
+3. **Feature Extraction:** The text is converted into numerical representations that can be processed by a machine learning model.
+4. **Classification:** The model analyzes the text and predicts the most suitable emergency category.
+5. **Output Generation:** The system produces the predicted category along with a confidence score when supported by the selected model.
+
+### 7.4 NLP Techniques
+
+The following techniques may be considered for RESQGRID:
+
+- **Tokenization:** Dividing text into smaller units such as words or tokens.
+- **TF-IDF:** Assigning numerical importance to words based on their frequency and distribution across documents.
+- **Word Embeddings:** Representing words as numerical vectors that capture aspects of their meaning.
+- **Transformer-based Models:** Using contextual language representations to understand the meaning of emergency reports.
+
+### 7.5 Possible Classification Approaches
+
+RESQGRID may explore different classification approaches:
+
+- **Rule-based Classification:** Uses predefined keywords and rules to identify emergency categories.
+- **Machine Learning Classification:** Learns patterns from labelled emergency reports to predict categories.
+- **Deep Learning Classification:** Uses neural networks to identify complex patterns in text.
+- **Transformer-based Classification:** Uses context-aware language models to understand messages and classify them into predefined categories.
+
+### 7.6 Advantages of NLP
+
+- Automates the classification of citizen emergency reports.
+- Helps process large numbers of text-based reports.
+- Reduces the need for manual categorization.
+- Helps organize emergency information for responders.
+- Can be adapted to understand different types of emergency descriptions.
+
+### 7.7 Limitations of NLP
+
+- May misunderstand unclear or incomplete messages.
+- Spelling mistakes and regional language variations may affect classification accuracy.
+- Words with different meanings can create confusion.
+- Incorrect classification may affect emergency response decisions.
+- The model requires suitable training data and proper evaluation to achieve reliable performance.
+
+### 7.8 Proposed Use in RESQGRID
+
+RESQGRID will explore NLP-based text classification to automatically identify emergency categories from citizen reports. Transformer-based models and traditional machine learning approaches may be evaluated to determine which approach provides suitable classification accuracy and performance.
+
+The system should also identify uncertain predictions and send them for human verification instead of relying on potentially incorrect classifications.
+
 ## 8. Semantic Similarity for Duplicate Detection
+
 ## 9. LLM-based Incident Summarization
 ## 10. Recommended AI Architecture
 ## 11. Limitations, Safety and Human Verification
