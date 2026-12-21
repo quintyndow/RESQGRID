@@ -12,7 +12,7 @@ The purpose of these tests is to check incident reporting, information validatio
 
 - **Objective:** Verify that a citizen can submit a complete incident report.
 - **Input:** Valid title, description, emergency category and location.
-- **Expected Result:** The report is successfully submitted and becomes available for review.
+- **Expected Result:** The report is successfully submitted, stored and assigned the initial status `reported`.
 
 ### Test Case 02 – Missing Incident Title
 
@@ -66,31 +66,31 @@ The purpose of these tests is to check incident reporting, information validatio
 
 - **Objective:** Verify the incident review process.
 - **Input:** A submitted incident report available in the admin dashboard.
-- **Expected Result:** The administrator can inspect the incident details and perform the available verification action.
+- **Expected Result:** An authorized administrator can assign an appropriate available response team, and the incident status is updated to `assigned`.
 
 ### Test Case 11 – Response-Team Assignment
 
 - **Objective:** Check response-team assignment.
 - **Input:** A verified incident requiring assistance.
-- **Expected Result:** An authorized administrator can assign an appropriate available response team.
+- **Expected Result:** An authorized administrator can assign an appropriate available response team, and the incident status is updated to `assigned`.
 
 ### Test Case 12 – Incident Status Update
 
 - **Objective:** Verify incident progress updates.
 - **Input:** An assigned response team submits a progress update.
-- **Expected Result:** The updated incident status is reflected in the system.
+- **Expected Result:** The updated incident status is reflected in the system as `in_progress` when response activities begin.
 
 ### Test Case 13 – Incident Resolution
 
 - **Objective:** Check the incident resolution process.
 - **Input:** An assigned response team completes the required response and an authorized user updates the incident.
-- **Expected Result:** The incident is marked as resolved and the final status is recorded.
+- **Expected Result:** The incident is marked as resolved and the final status is recorded as `resolved`.
 
 ### Test Case 14 – Unauthorized Administrative Action
 
 - **Objective:** Check access control for administrative operations.
 - **Input:** A user without administrative authorization attempts to verify an incident or assign a response team.
-- **Expected Result:** The system prevents the unauthorized operation.
+- **Expected Result:** The system rejects the unauthorized operation and ensures that only authenticated administrators can verify incidents or assign response teams.
 
 ### Test Case 15 – Original Report Information Preservation
 
