@@ -37,3 +37,28 @@ This document covers the testing checklist for the **Database (`schema.sql`)** a
 
 - [ ] Replace the hardcoded `incidents` array in `map.html` with live data fetched from the backend API connected to PostgreSQL.
 - [ ] Re-verify marker rendering, popups, and error handling with dynamic database records.
+## Database Validation Report (`schema.sql` & `seed.sql`)
+
+**Date:** December 2026  
+**Tool:** PostgreSQL 18 / pgAdmin 4  
+**Files:** `schema.sql`, `seed.sql`, `test_db_validation.sql`
+
+### Schema Audit Summary
+Reviewed `schema.sql` against `API_SPECIFICATION.md`:
+- Confirmed all 5 tables exist with correct relationships: `users`, `incidents`, `responders`, `incident_assignments`, and `incident_ai_analyses`.
+- Confirmed `priority` uses `P1`, `P2`, `P3`, and `P4`.
+- Confirmed `status` includes `reported`, `verified`, `assigned`, `in_progress`, `resolved`, `rejected`, and `cancelled`.
+- Confirmed `reporter_id` is nullable for anonymous reporting (`ON DELETE SET NULL`).
+- Confirmed `duplicate_of_incident_id` references `incidents(id)` for duplicate tracking.
+- Confirmed `incident_assignments` uses `ON DELETE RESTRICT` to prevent accidental loss of assignment history.
+- Confirmed coordinate `CHECK` constraints (`latitude` between -90 and 90, `longitude` between -180 and 180).
+
+### Validation Test Results (`test_db_validation.sql`)
+
+| Test Case | Description | Expected Behavior | Status |
+| :--- | :--- | :--- | :--- |
+| **Test 1** | Valid incident insertion | Row inserted and cleaned up (`id=6`) | **PASS** |
+| **Test 2a** | Invalid latitude (`120.5 > 90`) | Rejected by `CHECK` constraint | **PASS** |
+| **Test 2b** | Invalid longitude (`-200.0 < -180`) | Rejected by `CHECK` constraint | **PASS** |
+| **Test 3** | Anonymous report (`reporter_id = NULL`) | Accepted cleanly (`id=9`) | **PASS** |
+| **Test 4** | Duplicate FK (`duplicate_of_incident_id`) | Valid ID linked to `#1`; non-existent ID (`99999`) rejected by FK constraint | **PASS** |
