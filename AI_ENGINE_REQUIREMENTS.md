@@ -536,6 +536,8 @@ The following technologies can be explored for implementing incident summarizati
 The final technology should be selected after evaluating accuracy, cost, response time, privacy and deployment requirements.
 
 ## 10. Recommended AI Architecture
+<img width="842" height="758" alt="image" src="https://github.com/user-attachments/assets/de919f2e-97f4-4ca1-8bdd-b1a19dfd07f9" />
+
 
 ### 10.1 Introduction
 
