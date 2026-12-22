@@ -1,7 +1,9 @@
 import os
+
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
+
 
 load_dotenv()
 
@@ -11,12 +13,31 @@ engine = None
 SessionLocal = None
 
 if DATABASE_URL:
-    engine = create_engine(DATABASE_URL)
+    # Use the installed psycopg v3 driver.
+    if DATABASE_URL.startswith("postgresql://"):
+        DATABASE_URL = DATABASE_URL.replace(
+            "postgresql://",
+            "postgresql+psycopg://",
+            1
+        )
+    elif DATABASE_URL.startswith("postgres://"):
+        DATABASE_URL = DATABASE_URL.replace(
+            "postgres://",
+            "postgresql+psycopg://",
+            1
+        )
+
+    engine = create_engine(
+        DATABASE_URL,
+        pool_pre_ping=True
+    )
+
     SessionLocal = sessionmaker(
         autocommit=False,
         autoflush=False,
         bind=engine
     )
+
 
 Base = declarative_base()
 
@@ -26,6 +47,7 @@ def get_db():
         raise RuntimeError("DATABASE_URL is not configured")
 
     db = SessionLocal()
+
     try:
         yield db
     finally:
