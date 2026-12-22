@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 
 from app.database import Base, engine
-from app.models import User, Incident
+from app import models
+from app.api.incidents import router as incidents_router
+
 
 app = FastAPI(
     title="RESQGRID API",
@@ -17,7 +19,7 @@ def startup():
 
 
 app.include_router(
-    __import__("app.api.incidents", fromlist=["router"]).router,
+    incidents_router,
     prefix="/api/incidents",
     tags=["Incidents"]
 )
