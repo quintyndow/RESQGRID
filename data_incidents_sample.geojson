@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.1734, 31.1048]
+      },
+      "properties": {
+        "id": 1,
+        "title": "Landslide blocking Mall Road approach",
+        "category": "Landslide",
+        "severity": "HIGH",
+        "status": "OPEN",
+        "location": "Shimla, Himachal Pradesh"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.0967, 30.9045]
+      },
+      "properties": {
+        "id": 2,
+        "title": "Power outage near Solan Mall",
+        "category": "Infrastructure",
+        "severity": "MEDIUM",
+        "status": "IN_PROGRESS",
+        "location": "Solan, Himachal Pradesh"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [76.7794, 30.7333]
+      },
+      "properties": {
+        "id": 3,
+        "title": "Flash flooding reported in Sector 17",
+        "category": "Flood",
+        "severity": "HIGH",
+        "status": "OPEN",
+        "location": "Chandigarh"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.0689, 31.0167]
+      },
+      "properties": {
+        "id": 4,
+        "title": "Fallen tree blocking NH-5 lane near Waknaghat",
+        "category": "Road Hazard",
+        "severity": "MEDIUM",
+        "status": "RESOLVED",
+        "location": "Waknaghat, Solan, Himachal Pradesh"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.1056, 30.9711]
+      },
+      "properties": {
+        "id": 5,
+        "title": "Medical supply delay at local clinic",
+        "category": "Medical",
+        "severity": "LOW",
+        "status": "IN_PROGRESS",
+        "location": "Kandaghat, Himachal Pradesh"
+      }
+    }
+  ]
+}
