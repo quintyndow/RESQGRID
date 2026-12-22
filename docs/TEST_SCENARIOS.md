@@ -66,7 +66,7 @@ The purpose of these tests is to check incident reporting, information validatio
 
 - **Objective:** Verify the incident review process.
 - **Input:** A submitted incident report available in the admin dashboard.
-- **Expected Result:** An authorized administrator can assign an appropriate available response team, and the incident status is updated to `assigned`.
+- **Expected Result:** An authorized administrator can review and verify the submitted incident, and the incident status is updated to `verified`.
 
 ### Test Case 11 – Response-Team Assignment
 
