@@ -1,166 +1,439 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RESQGRID — Live Incident Map</title>
+  <title>RESQGRID | Live Incident Map</title>
+
+  <!-- Leaflet CSS -->
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    crossorigin=""
   />
+
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
+
     body {
       font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
     }
-    #map {
-      height: 100vh;
-      width: 100%;
+
+    header {
+      background: #0f172a;
+      color: white;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
     }
-    .legend {
-      background: #ffffff;
-      padding: 10px 14px;
-      border-radius: 6px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      line-height: 1.7;
-      font-size: 13px;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .legend h4 {
-      margin-bottom: 4px;
+
+    .logo {
+      background: #dc2626;
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .brand h1 {
+      font-size: 21px;
+      letter-spacing: 1px;
+    }
+
+    .brand p {
+      color: #cbd5e1;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .prototype-tag {
+      background: #92400e;
+      color: #fef3c7;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    main {
+      padding: 24px;
+      max-width: 1500px;
+      margin: auto;
+    }
+
+    .page-heading {
+      margin-bottom: 18px;
+    }
+
+    .page-heading h2 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .page-heading p {
+      color: #64748b;
       font-size: 14px;
     }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 17px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .stat-card p {
+      color: #64748b;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .stat-card h3 {
+      font-size: 25px;
+    }
+
+    .map-container {
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    #map {
+      height: 570px;
+      width: 100%;
+      border-radius: 8px;
+      z-index: 1;
+    }
+
+    .map-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 4px 2px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    .legend {
+      background: white;
+      padding: 12px 14px;
+      border-radius: 8px;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+      line-height: 23px;
+      color: #334155;
+      font-size: 12px;
+    }
+
+    .legend h4 {
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .legend-dot {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      margin-right: 8px;
-      vertical-align: middle;
-      border: 1px solid #333;
+      display: inline-block;
+    }
+
+    .incident-popup h3 {
+      margin-bottom: 7px;
+      font-size: 15px;
+    }
+
+    .incident-popup p {
+      margin: 4px 0;
+      font-size: 12px;
+    }
+
+    .priority {
+      font-weight: bold;
+    }
+
+    .demo-notice {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      color: #92400e;
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 16px;
+      }
+
+      main {
+        padding: 16px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #map {
+        height: 450px;
+      }
     }
   </style>
 </head>
+
 <body>
-  <div id="map"></div>
 
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    crossorigin=""
-  ></script>
+  <header>
+    <div class="brand">
+      <div class="logo">R</div>
+      <div>
+        <h1>RESQGRID</h1>
+        <p>Emergency Response Coordination System</p>
+      </div>
+    </div>
+
+    <span class="prototype-tag">Hackathon Prototype</span>
+  </header>
+
+  <main>
+
+    <section class="page-heading">
+      <h2>Live Incident Map</h2>
+      <p>Geographical overview of reported emergency incidents.</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <p>Total Incidents</p>
+        <h3 id="totalCount">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Critical (P1)</p>
+        <h3 id="criticalCount">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>High (P2)</p>
+        <h3 id="highCount">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Reported</p>
+        <h3 id="reportedCount">0</h3>
+      </div>
+    </section>
+
+    <section class="map-container">
+      <div id="map"></div>
+
+      <div class="map-footer">
+        <span>Map data © OpenStreetMap contributors</span>
+        <span>RESQGRID incident overview</span>
+      </div>
+    </section>
+
+    <div class="demo-notice">
+      <strong>Prototype notice:</strong>
+      These are simulated incidents for demonstration.
+      The map is not connected to the live backend yet.
+    </div>
+
+  </main>
+
+  <!-- Leaflet JavaScript -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
   <script>
-    // Initialize map centered on Shimla
-    const map = L.map("map").setView([31.1048, 77.1734], 13);
+    // Initialize map around Shimla
+    const map = L.map("map").setView(
+      [31.1048, 77.1734],
+      13
+    );
 
-    // Load OpenStreetMap base tiles (use VS Code Live Server to avoid 403)
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: "&copy; OpenStreetMap contributors",
-    }).addTo(map);
+    // CARTO map tiles
+    
+L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+  {
+    attribution: "Tiles &copy; Esri",
+    maxZoom: 19
+  }
+).addTo(map);
 
-    // Priority color mapping aligned with schema.sql (P1 - P4)
-    const priorityColors = {
-      P1: "#d90429", // Critical - Red
-      P2: "#f77f00", // High - Orange
-      P3: "#fcbf49", // Medium - Yellow
-      P4: "#2a9d8f", // Low - Teal
-    };
 
-    const priorityLabels = {
-      P1: "P1 (Critical)",
-      P2: "P2 (High)",
-      P3: "P3 (Medium)",
-      P4: "P4 (Low)",
-    };
-
-    // Sample incidents matching the revised schema.sql structure
-    // (Replace this array with fetch("<API_URL>") when backend is connected)
+    // Simulated incident data
     const incidents = [
       {
-        id: 1,
-        title: "Landslide Blocking Highway",
-        type: "Landslide",
+        id: "INC-1001",
+        title: "Medical Emergency",
+        type: "Medical",
         priority: "P1",
-        status: "verified",
+        status: "reported",
         latitude: 31.1048,
         longitude: 77.1734,
-        verification_notes: "Confirmed by local police; road blocked both ways.",
+        verification_notes: "Awaiting verification"
       },
       {
-        id: 2,
-        title: "Road Flooding near Station",
-        type: "Flooding",
+        id: "INC-1002",
+        title: "Road Accident",
+        type: "Road Accident",
         priority: "P2",
-        status: "assigned",
-        latitude: 31.1005,
-        longitude: 77.1672,
-        verification_notes: "Drainage crew dispatched.",
+        status: "verified",
+        latitude: 31.1085,
+        longitude: 77.1650,
+        verification_notes: "Incident verified"
       },
       {
-        id: 3,
-        title: "Small Electrical Fire",
+        id: "INC-1003",
+        title: "Fire Emergency",
         type: "Fire",
-        priority: "P3",
-        status: "in_progress",
-        latitude: 31.1102,
-        longitude: 77.1801,
-        verification_notes: "Contained; waiting for power cut clearance.",
+        priority: "P1",
+        status: "reported",
+        latitude: 31.0990,
+        longitude: 77.1810,
+        verification_notes: "Awaiting verification"
       },
       {
-        id: 4,
-        title: "Fallen Tree Branch on Lane",
-        type: "Obstruction",
-        priority: "P4",
+        id: "INC-1004",
+        title: "Infrastructure Issue",
+        type: "Infrastructure",
+        priority: "P3",
         status: "reported",
-        latitude: 31.0978,
-        longitude: 77.1765,
-        verification_notes: null,
-      },
+        latitude: 31.1120,
+        longitude: 77.1800,
+        verification_notes: "Pending review"
+      }
     ];
 
-    // Render markers with popups
-    incidents.forEach((inc) => {
-      const color = priorityColors[inc.priority] || "#3388ff";
-      const label = priorityLabels[inc.priority] || inc.priority;
-      const notes = inc.verification_notes
-        ? `<br/><b>Notes:</b> ${inc.verification_notes}`
-        : "";
+    // Priority marker colours
+    const priorityColors = {
+      P1: "#dc2626",
+      P2: "#ea580c",
+      P3: "#eab308",
+      P4: "#16a34a"
+    };
 
-      L.circleMarker([inc.latitude, inc.longitude], {
-        radius: 10,
-        fillColor: color,
-        color: "#ffffff",
-        weight: 2,
-        opacity: 1,
-        fillOpacity: 0.9,
-      })
-        .addTo(map)
-        .bindPopup(
-          `<b>${inc.title}</b>` +
-            `<br/><b>Type:</b> ${inc.type}` +
-            `<br/><b>Priority:</b> ${label}` +
-            `<br/><b>Status:</b> ${inc.status}` +
-            notes
-        );
+    // Create custom map markers
+    function createMarker(incident) {
+      const color = priorityColors[incident.priority] || "#64748b";
+
+      return L.circleMarker(
+        [incident.latitude, incident.longitude],
+        {
+          radius: 10,
+          color: "#ffffff",
+          weight: 2,
+          fillColor: color,
+          fillOpacity: 0.95
+        }
+      );
+    }
+
+    // Add incident markers and popups
+    incidents.forEach((incident) => {
+      const marker = createMarker(incident);
+
+      marker.bindPopup(`
+        <div class="incident-popup">
+          <h3>${incident.title}</h3>
+
+          <p><strong>Incident ID:</strong> ${incident.id}</p>
+          <p><strong>Category:</strong> ${incident.type}</p>
+
+          <p>
+            <strong>Priority:</strong>
+            <span class="priority" style="color:${priorityColors[incident.priority]}">
+              ${incident.priority}
+            </span>
+          </p>
+
+          <p><strong>Status:</strong> ${incident.status}</p>
+          <p><strong>Review:</strong> ${incident.verification_notes}</p>
+        </div>
+      `);
+
+      marker.addTo(map);
     });
 
-    // Priority legend in bottom-right corner
+    // Update dashboard statistics
+    document.getElementById("totalCount").textContent =
+      incidents.length;
+
+    document.getElementById("criticalCount").textContent =
+      incidents.filter(i => i.priority === "P1").length;
+
+    document.getElementById("highCount").textContent =
+      incidents.filter(i => i.priority === "P2").length;
+
+    document.getElementById("reportedCount").textContent =
+      incidents.filter(i => i.status === "reported").length;
+
+    // Priority legend
     const legend = L.control({ position: "bottomright" });
+
     legend.onAdd = function () {
       const div = L.DomUtil.create("div", "legend");
-      div.innerHTML =
-        `<h4>Priority</h4>` +
-        `<div><span class="legend-dot" style="background:${priorityColors.P1}"></span>P1 — Critical</div>` +
-        `<div><span class="legend-dot" style="background:${priorityColors.P2}"></span>P2 — High</div>` +
-        `<div><span class="legend-dot" style="background:${priorityColors.P3}"></span>P3 — Medium</div>` +
-        `<div><span class="legend-dot" style="background:${priorityColors.P4}"></span>P4 — Low</div>`;
+
+      div.innerHTML = `
+        <h4>Incident Priority</h4>
+
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#dc2626"></span>
+          P1 - Critical
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#ea580c"></span>
+          P2 - High
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#eab308"></span>
+          P3 - Medium
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#16a34a"></span>
+          P4 - Low
+        </div>
+      `;
+
       return div;
     };
+
     legend.addTo(map);
   </script>
+
 </body>
 </html>
