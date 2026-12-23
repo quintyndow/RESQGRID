@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -19,6 +19,7 @@ def format_incident(incident: Incident) -> IncidentResponse:
         latitude=incident.latitude,
         longitude=incident.longitude,
         incident_type=incident.incident_type,
+        priority=incident.priority,
         status=incident.status,
         created_at=incident.created_at
     )
