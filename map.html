@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RESQGRID | Live Incident Map</title>
 
-  <!-- Leaflet CSS -->
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -177,10 +176,6 @@
       font-size: 12px;
     }
 
-    .priority {
-      font-weight: bold;
-    }
-
     .demo-notice {
       margin-top: 14px;
       padding: 12px 14px;
@@ -189,6 +184,12 @@
       border-radius: 8px;
       color: #92400e;
       font-size: 12px;
+    }
+
+    .demo-notice.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
     }
 
     @media (max-width: 700px) {
@@ -258,85 +259,40 @@
       <div id="map"></div>
 
       <div class="map-footer">
-        <span>Map data © OpenStreetMap contributors</span>
+        <span>Map data © Esri</span>
         <span>RESQGRID incident overview</span>
       </div>
     </section>
 
-    <div class="demo-notice">
-      <strong>Prototype notice:</strong>
-      These are simulated incidents for demonstration.
-      The map is not connected to the live backend yet.
+    <div class="demo-notice" id="connectionNotice">
+      <strong>Connecting:</strong>
+      Loading incidents from the RESQGRID backend...
     </div>
 
   </main>
 
-  <!-- Leaflet JavaScript -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script>
+    // Backend API
+    const API_URL = "http://localhost:8000/api/incidents/";
+
     // Initialize map around Shimla
     const map = L.map("map").setView(
       [31.1048, 77.1734],
       13
     );
 
-    // CARTO map tiles
-    
-L.tileLayer(
-  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-  {
-    attribution: "Tiles &copy; Esri",
-    maxZoom: 19
-  }
-).addTo(map);
-
-
-    // Simulated incident data
-    const incidents = [
+    // Esri map tiles
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
       {
-        id: "INC-1001",
-        title: "Medical Emergency",
-        type: "Medical",
-        priority: "P1",
-        status: "reported",
-        latitude: 31.1048,
-        longitude: 77.1734,
-        verification_notes: "Awaiting verification"
-      },
-      {
-        id: "INC-1002",
-        title: "Road Accident",
-        type: "Road Accident",
-        priority: "P2",
-        status: "verified",
-        latitude: 31.1085,
-        longitude: 77.1650,
-        verification_notes: "Incident verified"
-      },
-      {
-        id: "INC-1003",
-        title: "Fire Emergency",
-        type: "Fire",
-        priority: "P1",
-        status: "reported",
-        latitude: 31.0990,
-        longitude: 77.1810,
-        verification_notes: "Awaiting verification"
-      },
-      {
-        id: "INC-1004",
-        title: "Infrastructure Issue",
-        type: "Infrastructure",
-        priority: "P3",
-        status: "reported",
-        latitude: 31.1120,
-        longitude: 77.1800,
-        verification_notes: "Pending review"
+        attribution: "Tiles &copy; Esri",
+        maxZoom: 19
       }
-    ];
+    ).addTo(map);
 
-    // Priority marker colours
+    // Priority colours
     const priorityColors = {
       P1: "#dc2626",
       P2: "#ea580c",
@@ -344,12 +300,12 @@ L.tileLayer(
       P4: "#16a34a"
     };
 
-    // Create custom map markers
+    // Create incident marker
     function createMarker(incident) {
       const color = priorityColors[incident.priority] || "#64748b";
 
       return L.circleMarker(
-        [incident.latitude, incident.longitude],
+        [Number(incident.latitude), Number(incident.longitude)],
         {
           radius: 10,
           color: "#ffffff",
@@ -360,44 +316,133 @@ L.tileLayer(
       );
     }
 
-    // Add incident markers and popups
-    incidents.forEach((incident) => {
-      const marker = createMarker(incident);
+    // Create safe popup content
+    function createPopup(incident) {
+      const container = document.createElement("div");
+      container.className = "incident-popup";
 
-      marker.bindPopup(`
-        <div class="incident-popup">
-          <h3>${incident.title}</h3>
+      const heading = document.createElement("h3");
+      heading.textContent = incident.incident_id;
+      container.appendChild(heading);
 
-          <p><strong>Incident ID:</strong> ${incident.id}</p>
-          <p><strong>Category:</strong> ${incident.type}</p>
+      const fields = [
+        ["Description", incident.description],
+        ["Category", incident.incident_type || "Unclassified"],
+        ["Priority", incident.priority || "Unassigned"],
+        ["Status", incident.status],
+        ["Reported", new Date(incident.created_at).toLocaleString()]
+      ];
 
-          <p>
-            <strong>Priority:</strong>
-            <span class="priority" style="color:${priorityColors[incident.priority]}">
-              ${incident.priority}
-            </span>
-          </p>
+      fields.forEach(([label, value]) => {
+        const paragraph = document.createElement("p");
+        const strong = document.createElement("strong");
 
-          <p><strong>Status:</strong> ${incident.status}</p>
-          <p><strong>Review:</strong> ${incident.verification_notes}</p>
-        </div>
-      `);
+        strong.textContent = label + ": ";
 
-      marker.addTo(map);
-    });
+        paragraph.appendChild(strong);
+        paragraph.appendChild(
+          document.createTextNode(String(value ?? "Not available"))
+        );
 
-    // Update dashboard statistics
-    document.getElementById("totalCount").textContent =
-      incidents.length;
+        container.appendChild(paragraph);
+      });
 
-    document.getElementById("criticalCount").textContent =
-      incidents.filter(i => i.priority === "P1").length;
+      return container;
+    }
 
-    document.getElementById("highCount").textContent =
-      incidents.filter(i => i.priority === "P2").length;
+    // Update statistics
+    function updateStatistics(incidents) {
+      document.getElementById("totalCount").textContent =
+        incidents.length;
 
-    document.getElementById("reportedCount").textContent =
-      incidents.filter(i => i.status === "reported").length;
+      document.getElementById("criticalCount").textContent =
+        incidents.filter(i => i.priority === "P1").length;
+
+      document.getElementById("highCount").textContent =
+        incidents.filter(i => i.priority === "P2").length;
+
+      document.getElementById("reportedCount").textContent =
+        incidents.filter(i => i.status === "reported").length;
+    }
+
+    // Update connection notice
+    function updateNotice(message, isError = false) {
+      const notice = document.getElementById("connectionNotice");
+
+      notice.classList.toggle("error", isError);
+
+      notice.textContent = message;
+    }
+
+    // Load incidents from backend
+    async function loadIncidents() {
+      try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+          throw new Error(`Backend returned HTTP ${response.status}`);
+        }
+
+        const incidents = await response.json();
+
+        if (!Array.isArray(incidents)) {
+          throw new Error("Invalid incident data received.");
+        }
+
+        updateStatistics(incidents);
+
+        const validIncidents = incidents.filter(incident => {
+          const latitude = Number(incident.latitude);
+          const longitude = Number(incident.longitude);
+
+          return (
+            Number.isFinite(latitude) &&
+            Number.isFinite(longitude) &&
+            latitude >= -90 &&
+            latitude <= 90 &&
+            longitude >= -180 &&
+            longitude <= 180
+          );
+        });
+
+        validIncidents.forEach(incident => {
+          const marker = createMarker(incident);
+
+          marker.bindPopup(createPopup(incident));
+          marker.addTo(map);
+        });
+
+        if (validIncidents.length > 0) {
+          const bounds = L.latLngBounds(
+            validIncidents.map(incident => [
+              Number(incident.latitude),
+              Number(incident.longitude)
+            ])
+          );
+
+          map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+        }
+
+        updateNotice(
+          `Connected successfully. ${incidents.length} incidents loaded from the RESQGRID backend.`
+        );
+
+        console.log("RESQGRID incidents loaded:", incidents);
+
+      } catch (error) {
+        console.error("Incident loading failed:", error);
+
+        document.getElementById("totalCount").textContent = "!";
+        document.getElementById("criticalCount").textContent = "!";
+        document.getElementById("highCount").textContent = "!";
+        document.getElementById("reportedCount").textContent = "!";
+
+        updateNotice(
+          "Backend connection failed. Check that the RESQGRID API is running and accessible.",
+          true
+        );
+      }
+    }
 
     // Priority legend
     const legend = L.control({ position: "bottomright" });
@@ -427,12 +472,20 @@ L.tileLayer(
           <span class="legend-dot" style="background:#16a34a"></span>
           P4 - Low
         </div>
+
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#64748b"></span>
+          Unassigned
+        </div>
       `;
 
       return div;
     };
 
     legend.addTo(map);
+
+    // Load live data
+    loadIncidents();
   </script>
 
 </body>
