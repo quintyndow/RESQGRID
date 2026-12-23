@@ -1,5 +1,6 @@
-from fastapi.middleware.cors import CORSMiddleware
+
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
 from app import models
@@ -12,13 +13,17 @@ app = FastAPI(
     version="1.0.0"
 )
 
+
+# Allow the frontend map to communicate with the backend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5500", "http://localhost:5500"],
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
-
 
 
 @app.on_event("startup")
@@ -45,3 +50,4 @@ def root():
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
+
