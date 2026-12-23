@@ -1,3 +1,4 @@
+
 from datetime import datetime
 from typing import Optional, Literal
 
@@ -17,6 +18,7 @@ class IncidentResponse(BaseModel):
     latitude: float
     longitude: float
     incident_type: Optional[str] = None
+    priority: Optional[Literal["P1", "P2", "P3", "P4"]] = None
     status: Literal[
         "reported",
         "verified",
