@@ -28,8 +28,7 @@ app.add_middleware(
 
 @app.on_event("startup")
 def startup():
-    if engine is not None:
-        Base.metadata.create_all(bind=engine)
+    pass
 
 
 app.include_router(
